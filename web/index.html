@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swerve Plant Sim</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="top-bar">
+      <div class="top-bar-title">
+        <h1>Swerve Plant</h1>
+        <p class="subtitle">俯视图 · 车头朝上 · 实时 JointState</p>
+      </div>
+      <div id="top-stats" class="top-stats">
+        <span class="stat-muted">连接 plant web…</span>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch steer"></span>θ 正方向</li>
+        <li><span class="swatch roll-pos"></span>力 +</li>
+        <li><span class="swatch roll-neg"></span>力 −</li>
+        <li><span class="swatch cmd"></span>cmd_vel</li>
+        <li><span class="swatch fk"></span>body_twist</li>
+      </ul>
+    </header>
+    <div class="body-row">
+      <aside class="panel panel-side panel-left">
+        <section class="section">
+          <h2 class="section-title">驱动轮</h2>
+          <div id="drive-list">
+            <div class="panel-loading">连接 plant web…</div>
+          </div>
+        </section>
+      </aside>
+      <main class="viewport">
+        <div class="canvas-wrap">
+          <canvas id="view"></canvas>
+        </div>
+      </main>
+      <aside class="panel panel-side panel-right">
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">转向轮</h2>
+            <button type="button" id="btn-reset-steer" class="btn-reset">θ 清零</button>
+          </div>
+          <div id="steer-list">
+            <div class="panel-loading">连接 plant web…</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

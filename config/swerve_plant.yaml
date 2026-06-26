@@ -1,0 +1,31 @@
+# swerve_plant — JointState echo + Web 可视化
+
+swerve_joint_plant:
+  ros__parameters:
+    command_topic: /thor/joint_commands
+    state_topic: /thor/joint_states
+    publish_rate_hz: 100.0
+    steering_joints: [steel1, steel2, steel3, steel4]
+    drive_joints: [wheel1, wheel2, wheel3, wheel4]
+    initial_steering_deg: [0.0, 0.0, 0.0, 0.0]
+    initial_drive_rpm: [0.0, 0.0, 0.0, 0.0]
+
+swerve_plant_web:
+  ros__parameters:
+    joint_state_topic: /thor/joint_states
+    joint_command_topic: /thor/joint_commands
+    cmd_vel_topic: cmd_vel
+    body_twist_topic: chassis/body_twist
+    steering_joints: [steel1, steel2, steel3, steel4]
+    drive_joints: [wheel1, wheel2, wheel3, wheel4]
+    steering_feedback_scale: 0.017453292519943295
+    wheel_radius: 0.075
+    module_center_distances: [0.5307130, 0.5307130, 0.5307130, 0.5307130]
+    module_azimuths: [0.6953414124, 2.4462512412, -2.4462512412, -0.6953414124]
+    chassis_length_m: 0.815
+    chassis_width_m: 0.680
+    steering_limit_min_deg: [-180.0, -180.0, -180.0, -180.0]
+    steering_limit_max_deg: [180.0, 180.0, 180.0, 180.0]
+    drive_direction_signs: [-1.0, -1.0, 1.0, 1.0]
+    web_host: 0.0.0.0
+    web_port: 8765
